@@ -20,5 +20,15 @@
 <section class="band"><h2>Patterns</h2><p class="intro">Traditional Korean motifs for backgrounds, wrapping paper and invitations.</p><div class="grid"><figure><img src="img/designs/cloud-pine-and-crane.jpg" width="660" height="440" loading="lazy" alt="White cranes, pine branches and colored clouds on ivory"><figcaption>Clouds, pines and cranes <a href="https://www.dreamstime.com/stock-image-image494553556">Buy on Dreamstime<span class="vh"> (clouds, pines and cranes)</span></a></figcaption></figure><figure><img src="img/designs/korean-folding-fans.jpg" width="660" height="440" loading="lazy" alt="Navy and red folding fans with gold ribs on cream"><figcaption>Folding fans <a href="https://www.dreamstime.com/stock-image-image494796005">Buy on Dreamstime<span class="vh"> (folding fans)</span></a></figcaption></figure><figure><img src="img/designs/korean-butterfly-stripes.jpg" width="660" height="440" loading="lazy" alt="Butterflies in red, blue and yellow on red stripes"><figcaption>Butterflies and stripes <a href="https://www.dreamstime.com/stock-image-image494627373">Buy on Dreamstime<span class="vh"> (butterflies and stripes)</span></a></figcaption></figure><figure><img src="img/designs/korean-jade-clouds.jpg" width="660" height="440" loading="lazy" alt="Jade green and dark red lattice with cloud shapes"><figcaption>Jade clouds and lattice <a href="https://www.dreamstime.com/stock-image-image494878230">Buy on Dreamstime<span class="vh"> (jade clouds and lattice)</span></a></figcaption></figure><figure><img src="img/designs/korean-cloud-medallions.jpg" width="660" height="440" loading="lazy" alt="Orange lotus flowers and green cloud scrolls inside a border"><figcaption>Lotus and cloud scrolls <a href="https://www.dreamstime.com/stock-image-image494893937">Buy on Dreamstime<span class="vh"> (lotus and cloud scrolls)</span></a></figcaption></figure></div></section>
 <section class="band"><p>Looking for something else? <a href="designs.html">See clip art, botanical drawings and more patterns</a>.</p></section>
 </main>
-<footer class="band"><p>Questions about a design? <a href="contact.html">Contact heeesik</a></p><p><a href="https://heeesik.itch.io">heeesik.itch.io</a></p></footer>
+<footer class="band"><p>Questions about a design? <a href="contact.html">Contact heeesik</a></p><p><a href="https://heeesik.itch.io">heeesik.itch.io</a></p><p>Visits are counted per day, without cookies or personal data.</p></footer>
+<script>
+// Counts visits per day only. This browser keeps today's date, nothing else.
+(async () => {
+  if (navigator.webdriver || location.hostname !== 'cba0909.github.io') return;
+  const day = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10); let first = false;
+  try { first = localStorage.getItem('heeesik-visit-day') !== day; } catch {}
+  const r = await fetch('https://subscription-saver.teemolabs.workers.dev/api/visit', { method: 'POST', body: JSON.stringify({ site: 'home', first }), keepalive: true, credentials: 'omit' });
+  if (r.ok && first) localStorage.setItem('heeesik-visit-day', day);
+})().catch(() => {});
+</script>
 </body></html>

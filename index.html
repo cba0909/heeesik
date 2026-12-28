@@ -62,7 +62,7 @@
   </div>
 </section>
 </main>
-<footer class="band"><p>Something broken, or a sound you need? <a href="contact.html">Contact heeesik</a></p><p><a href="https://heeesik.itch.io">heeesik.itch.io</a></p></footer>
+<footer class="band"><p>Something broken, or a sound you need? <a href="contact.html">Contact heeesik</a></p><p><a href="https://heeesik.itch.io">heeesik.itch.io</a></p><p>Visits are counted per day, without cookies or personal data.</p></footer>
 <script>
 {
   const said = document.getElementById('said'), cache = {};
@@ -80,6 +80,16 @@
   const waves = /*WAVES*/[[1,1,0.86,0.77,0.48,0.49,0.33,0.34,0.58,0.9,0.53,0.53,0.35,0.32,0.26,0.2,0.19,0.1,0.1,0.1,0.1,0.07,0.08,0.07,0.07,0.06,0.06,0.04,0.05,0.03,0.05,0.04,0.03,0.03,0.03,0.02,0.03,0.02,0.03,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.01],[0.04,1,0.62,0.29,0.42,0.26,0.2,0.19,0.18,0.15,0.13,0.12,0.1,0.08,0.07,0.07,0.06,0.06,0.06,0.05,0.05,0.05,0.04,0.04,0.04,0.04,0.03,0.03,0.03,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01],[0.04,1,0.29,0.11,0.03,0.01,0,0,0,0.1,0.85,0.63,0.32,0.01,0.03,0.14,0.32,0.09,0.02,0.04,0.03,0.01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0.1,0.13,0.24,0.21,0.62,0.46,0.02,0.04,1,0.27,0.34,0.71,0.83,0.93,0.49,0.14,0.84,0.33,0.69,0.18,0.04,0.01,0.1,0.24,0.73,0.63,0.06,0.62,0.49,0.17,0.45,0.12,0.51,0.09,0.01,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,0.69,0.47,0.31,0.29,0.27,0.25,0.25,0.18,0.19,0.14,0.14,0.11,0.07,0.08,0.07,0.07,0.06,0.07,0.07,0.06,0.07,0.05,0.06,0.05,0.04,0.04,0.04,0.04,0.05,0.03,0.04,0.04,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.02,0.02,0.02],[0.01,0.81,1,0.45,0.28,0.09,0.04,0.02,0.02,0.03,0.58,0.61,0.21,0.15,0.05,0.04,0.02,0.17,0.14,0.07,0.03,0.01,0,0,0,0,0,0,0.01,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.01,0.01,0.01,0.01,0],[0.01,0.49,1,0.52,0.52,0.2,0.18,0.1,0.08,0.1,0.29,0.32,0.27,0.12,0.08,0.09,0.05,0.04,0.02,0.02,0.02,0.01,0.02,0.01,0.01,0.01,0.01,0.01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0.05,0.01,0.01,0.14,0,0,0.01,0.42,0.07,0.01,0.11,0.64,0.03,0.31,0.2,0.01,0.01,0.01,0.33,0.12,0.18,0.36,0.6,1,0.56,0.28,0.02,0.03,0,0.07,0.11,0,0.24,0.24,0.8,0.04,0.12,0.06,0.34,0.49,0.08,0,0.31,0.32,0.3,0.09,0.04,0]]/*END*/;
   document.getElementById('sheet').innerHTML = waves.map((w) => '<svg viewBox="0 0 ' + w.length * 4 + ' 100" preserveAspectRatio="none">' + w.map((v, i) => '<rect x="' + i * 4 + '" y="' + (50 - v * 46) + '" width="2.500" height="' + Math.max(2, v * 92) + '"/>').join('') + '</svg>').join('');
 }
+</script>
+<script>
+// Counts visits per day only. This browser keeps today's date, nothing else.
+(async () => {
+  if (navigator.webdriver || location.hostname !== 'cba0909.github.io') return;
+  const day = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10); let first = false;
+  try { first = localStorage.getItem('heeesik-visit-day') !== day; } catch {}
+  const r = await fetch('https://subscription-saver.teemolabs.workers.dev/api/visit', { method: 'POST', body: JSON.stringify({ site: 'home', first }), keepalive: true, credentials: 'omit' });
+  if (r.ok && first) localStorage.setItem('heeesik-visit-day', day);
+})().catch(() => {});
 </script>
 </body>
 </html>

@@ -25,6 +25,16 @@
   <p>English and Korean are both fine. For refunds, please also contact the store where you bought the pack, because the store handles the payment.</p>
 </section>
 </main>
-<footer class="band"><p><a href="./">Back to the packs</a></p><p><a href="https://heeesik.itch.io">heeesik.itch.io</a></p></footer>
+<footer class="band"><p><a href="./">Back to the packs</a></p><p><a href="https://heeesik.itch.io">heeesik.itch.io</a></p><p>Visits are counted per day, without cookies or personal data.</p></footer>
+<script>
+// Counts visits per day only. This browser keeps today's date, nothing else.
+(async () => {
+  if (navigator.webdriver || location.hostname !== 'cba0909.github.io') return;
+  const day = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10); let first = false;
+  try { first = localStorage.getItem('heeesik-visit-day') !== day; } catch {}
+  const r = await fetch('https://subscription-saver.teemolabs.workers.dev/api/visit', { method: 'POST', body: JSON.stringify({ site: 'home', first }), keepalive: true, credentials: 'omit' });
+  if (r.ok && first) localStorage.setItem('heeesik-visit-day', day);
+})().catch(() => {});
+</script>
 </body>
 </html>
